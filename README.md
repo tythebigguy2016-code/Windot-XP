@@ -6,7 +6,6 @@ This is the first full and cool new adventure inspired by Windows XP by Microsof
 
 **Tylersoft CORP IS NOT A PARTNER OF MICROSOFT.** Please make that clear: Windot XP, `legendXP`, and Tylersoft CORP are not affiliated with, endorsed by, or sponsored by Microsoft Corporation. "Windows" and "Windows XP" are trademarks of Microsoft Corporation.
 
-READ THE `README.TXT` before using this project.
 
 ## Permissions
 
