@@ -1,0 +1,35 @@
+name: Build Windot XP ISO
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools in the cloud
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-i686-linux-gnu binutils-i686-linux-gnu nasm grub-pc-bin grub-common xorriso
+
+      - name: Assemble and link Windot XP kernel
+        run: |
+          nasm -f elf32 boot.asm -o boot.o
+          i686-linux-gnu-gcc -ffreestanding -fno-pie -fno-stack-protector -O2 -c kernel.c -o kernel.o
+          i686-linux-gnu-ld -m elf_i386 -T linker.ld -nostdlib boot.o kernel.o -o windot.bin
+
+      - name: Build bootable ISO
+        run: |
+          mkdir -p iso/boot/grub
+          cp windot.bin iso/boot/windot.bin
+          cp grub.cfg iso/boot/grub/grub.cfg
+          grub-mkrescue -o windot-xp.iso iso
+
+      - name: Upload finished ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: windot-xp-iso
+          path: windot-xp.iso
