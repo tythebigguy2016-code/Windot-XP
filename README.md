@@ -9,4 +9,4 @@ This is the first full and cool new adventure inspired by Windows XP by Microsof
 
 ## Permissions
 
-**DO NOT COPY** this project, its code, or Pickles without permission. If you want to ask about copying or using anything from this repo, please open an Issue on this GitHub repository (or add your preferred contact email here).
+**DO NOT COPY** this project, its code, or Pickles without permission. If you want to ask about copying or using anything from this repo, please open an Issue on this GitHub repository tythebigguy2016@gmail.com.
